@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoría Estratégica PLD/FT para SOFIPOs: Kit de Herramientas</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración para usar la fuente Inter -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+        /* Estilos de tabla más limpios */
+        .tabla-scroll {
+            overflow-x: auto;
+        }
+        .tabla-scroll table {
+            min-width: 800px; /* Asegura que la tabla no se colapse en móvil */
+        }
+    </style>
+    <script>
+        // Función para cambiar de pestaña
+        function openTab(tabName) {
+            // Ocultar todos los contenidos de las pestañas
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            // Remover la clase activa de todos los botones
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('bg-indigo-600', 'text-white', 'border-b-4', 'border-indigo-800');
+                button.classList.add('text-indigo-600', 'hover:bg-indigo-50');
+            });
+
+            // Mostrar el contenido de la pestaña seleccionada
+            const selectedContent = document.getElementById(tabName);
+            if (selectedContent) {
+                selectedContent.classList.remove('hidden');
+            }
+
+            // Aplicar la clase activa al botón
+            const selectedButton = document.getElementById(`btn-${tabName}`);
+            if (selectedButton) {
+                selectedButton.classList.remove('text-indigo-600', 'hover:bg-indigo-50');
+                selectedButton.classList.add('bg-indigo-600', 'text-white', 'border-b-4', 'border-indigo-800');
+            }
+        }
+
+        // Abrir la primera pestaña por defecto al cargar
+        window.onload = () => {
+            openTab('planeacion');
+        };
+
+        // Función para copiar texto (uso de execCommand para compatibilidad con iFrame)
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const textToCopy = element.innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                const msg = successful ? 'Copiado exitosamente' : 'Error al copiar';
+                showNotification(msg);
+            } catch (err) {
+                showNotification('Error: No se pudo copiar al portapapeles.');
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        // Función simple de notificación (reemplazo de alert)
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.remove('opacity-0', 'scale-90');
+            notification.classList.add('opacity-100', 'scale-100');
+            setTimeout(() => {
+                notification.classList.remove('opacity-100', 'scale-100');
+                notification.classList.add('opacity-0', 'scale-90');
+            }, 3000);
+        }
+    </script>
+</head>
+<body class="p-4 sm:p-8">
+
+    <!-- Notificación emergente -->
+    <div id="notification" class="fixed top-4 right-4 bg-green-500 text-white p-3 rounded-lg shadow-xl transition-all duration-300 ease-out opacity-0 scale-90 z-50">
+        Mensaje de notificación
+    </div>
+
+    <div class="max-w-6xl mx-auto bg-white rounded-xl shadow-2xl p-6 sm:p-10">
+
+        <!-- Encabezado del E-book -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-indigo-800 mb-2">
+                Auditoría Estratégica PLD/FT para SOFIPOs
+            </h1>
+            <p class="text-lg text-gray-600 font-medium">
+                Kit de Herramientas, Plantillas y Guía de Cumplimiento (Basado en DCG 2021)
+            </p>
+        </header>
+
+        <!-- Navegación de Pestañas (Temario) -->
+        <nav class="border-b-2 border-gray-200 mb-6">
+            <div class="flex flex-wrap sm:flex-row -mb-px text-sm font-medium text-center" role="tablist">
+                <button id="btn-planeacion" onclick="openTab('planeacion')" class="tab-button inline-flex items-center justify-center p-3 sm:p-4 border-b-4 border-transparent rounded-t-lg transition-colors duration-200">
+                    1. Planeación y Riesgos
+                </button>
+                <button id="btn-checklist" onclick="openTab('checklist')" class="tab-button inline-flex items-center justify-center p-3 sm:p-4 border-b-4 border-transparent rounded-t-lg transition-colors duration-200">
+                    2. Checklist de Controles Clave
+                </button>
+                <button id="btn-informe" onclick="openTab('informe')" class="tab-button inline-flex items-center justify-center p-3 sm:p-4 border-b-4 border-transparent rounded-t-lg transition-colors duration-200">
+                    3. Plantilla de Informe
+                </button>
+                <button id="btn-emergentes" onclick="openTab('emergentes')" class="tab-button inline-flex items-center justify-center p-3 sm:p-4 border-b-4 border-transparent rounded-t-lg transition-colors duration-200">
+                    4. Riesgos Emergentes (Casos)
+                </button>
+            </div>
+        </nav>
+
+        <!-- Contenido de las Pestañas -->
+
+        <!-- Pestaña 1: Planeación y Riesgos -->
+        <div id="planeacion" class="tab-content hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">1. Planeación de la Auditoría PLD/FT</h2>
+            <p class="text-gray-600 mb-6">
+                El enfoque basado en riesgos es la clave. Su programa de trabajo debe priorizar las áreas de **alto riesgo** de la SOFIPO (nuevos productos, canales digitales, clientes PEPs).
+            </p>
+
+            <h3 class="text-xl font-semibold text-indigo-700 mb-3">Plantilla: Programa de Trabajo - Módulo I (Planeación)</h3>
+            
+            <div id="pt-content" class="tabla-scroll">
+                <table class="w-full text-sm text-left text-gray-500 rounded-lg shadow-md overflow-hidden">
+                    <thead class="text-xs text-white uppercase bg-indigo-700">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Módulo</th>
+                            <th scope="col" class="px-6 py-3">Actividad Clave</th>
+                            <th scope="col" class="px-6 py-3">Referencia DCG</th>
+                            <th scope="col" class="px-6 py-3">Enfoque del Auditor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-white border-b hover:bg-gray-50">
+                            <td class="px-6 py-4 font-medium text-gray-900">1.1. Análisis de Riesgo</td>
+                            <td class="px-6 py-4">Validar la Metodología y la Matriz de Riesgo Integral.</td>
+                            <td class="px-6 py-4">Art. 4 (Riesgos), Art. 10 (Comité)</td>
+                            <td class="px-6 py-4">Evaluar si la matriz considera **TODOS** los factores de riesgo (clientes, áreas geográficas, productos y canales de distribución).</td>
+                        </tr>
+                        <tr class="bg-white border-b hover:bg-gray-50">
+                            <td class="px-6 py-4 font-medium text-gray-900">1.2. Muestra</td>
+                            <td class="px-6 py-4">Definición de Criterios y Selección de Muestra.</td>
+                            <td class="px-6 py-4">Lineamientos (General)</td>
+                            <td class="px-6 py-4">La muestra debe enfocarse en: 1. Clientes de **Alto Riesgo**. 2. Operaciones Inusuales. 3. Clientes con operaciones en zonas de riesgo.</td>
+                        </tr>
+                        <tr class="bg-white hover:bg-gray-50">
+                            <td class="px-6 py-4 font-medium text-gray-900">1.3. Marco Interno</td>
+                            <td class="px-6 py-4">Revisión de Manual de Cumplimiento y Código de Conducta.</td>
+                            <td class="px-6 py-4">Art. 9 (Manual), Art. 11 (Oficial de Cumplimiento)</td>
+                            <td class="px-6 py-4">Verificar que los manuales estén **actualizados y aprobados** por el Órgano de Gobierno (si aplica) y que contengan los procedimientos para la identificación del **Propietario Real**.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button onclick="copyToClipboard('pt-content')" class="mt-4 bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300">
+                Copiar Ejemplo de Programa de Trabajo
+            </button>
+        </div>
+
+        <!-- Pestaña 2: Checklist de Controles Clave -->
+        <div id="checklist" class="tab-content hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">2. Checklist de Controles Clave y Hallazgos Comunes</h2>
+            <p class="text-gray-600 mb-6">
+                Estas son las pruebas sustantivas más críticas. Un hallazgo en cualquiera de estas áreas es considerado de **alto impacto**.
+            </p>
+
+            <h3 class="text-xl font-semibold text-indigo-700 mb-3">Checklist: Focos Rojos en la Revisión de Expedientes</h3>
+            
+            <div id="checklist-content" class="tabla-scroll">
+                <table class="w-full text-sm text-left text-gray-500 rounded-lg shadow-md overflow-hidden">
+                    <thead class="text-xs text-white uppercase bg-indigo-700">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Control Crítico</th>
+                            <th scope="col" class="px-6 py-3">DCG</th>
+                            <th scope="col" class="px-6 py-3">Verificación del Auditor</th>
+                            <th scope="col" class="px-6 py-3">Hallazgo Común</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-white border-b hover:bg-gray-50">
+                            <td class="px-6 py-4 font-medium text-gray-900">Propietario Real (P.R.)</td>
+                            <td class="px-6 py-4">Art. 15, 17</td>
+                            <td class="px-6 py-4">Para personas morales, verificar que se identificó a la persona física que por **medios de control o propiedad** ejerce el control final.</td>
+                            <td class="px-6 py-4">Solo se identifica al apoderado o representante legal, no al P.R. final. Falla en identificar P.R. en estructuras societarias complejas.</td>
+                        </tr>
+                        <tr class="bg-white border-b hover:bg-gray-50">
+                            <td class="px-6 py-4 font-medium text-gray-900">Listas de Bloqueo (L.B.)</td>
+                            <td class="px-6 py-4">Art. 21</td>
+                            <td class="px-6 py-4">Validar si la SOFIPO tiene un proceso para verificar a **TODOS** los clientes y usuarios contra la L.B. antes de la operación.</td>
+                            <td class="px-6 py-4">Falta de evidencia documental de la consulta en la L.B. o se realiza la consulta manual con errores de captura.</td>
+                        </tr>
+                        <tr class="bg-white border-b hover:bg-gray-50">
+                            <td class="px-6 py-4 font-medium text-gray-900">Alertas de Operaciones</td>
+                            <td class="px-6 py-4">Art. 47, 48</td>
+                            <td class="px-6 py-4">Revisar los parámetros de los sistemas automatizados para generar alertas de Operaciones Inusuales (OI) y Relevantes (OR).</td>
+                            <td class="px-6 py-4">Umbrales de alerta incorrectos o desactualizados. Falla en generar un reporte interno preocupante (IP) derivado de una alerta.</td>
+                        </tr>
+                        <tr class="bg-white hover:bg-gray-50">
+                            <td class="px-6 py-4 font-medium text-gray-900">Capacitación</td>
+                            <td class="px-6 py-4">Art. 52</td>
+                            <td class="px-6 py-4">Verificar que todo el personal ha recibido capacitación **al menos una vez al año** y que el contenido es relevante a su función.</td>
+                            <td class="px-6 py-4">Constancias de capacitación genéricas sin prueba de aprovechamiento o falta de capacitación para el personal de nuevo ingreso.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <button onclick="copyToClipboard('checklist-content')" class="mt-4 bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300">
+                Copiar Checklist de Controles
+            </button>
+        </div>
+
+        <!-- Pestaña 3: Plantilla de Informe -->
+        <div id="informe" class="tab-content hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">3. Plantilla para la Elaboración del Informe de Auditoría</h2>
+            <p class="text-gray-600 mb-6">
+                El informe debe ser claro, objetivo y **medible**. Utilice la tabla de hallazgos para estructurar su dictamen.
+            </p>
+
+            <h3 class="text-xl font-semibold text-indigo-700 mb-3">Estructura Sugerida del Informe Final (Lineamientos CNBV)</h3>
+            
+            <div class="space-y-4">
+                <div class="p-4 bg-indigo-50 rounded-lg shadow-inner">
+                    <p class="font-bold text-indigo-800">Sección I. Datos de la Auditoría</p>
+                    <p class="text-sm text-gray-700">Período auditado, nombre del auditor, alcance, objetivo.</p>
+                </div>
+                <div class="p-4 bg-indigo-50 rounded-lg shadow-inner">
+                    <p class="font-bold text-indigo-800">Sección II. Dictamen del Auditor</p>
+                    <p class="text-sm text-gray-700">Declaración sobre el nivel de cumplimiento general (Cumple Mayoritariamente, Cumple Parcialmente, No Cumple).</p>
+                </div>
+                <div class="p-4 bg-indigo-50 rounded-lg shadow-inner">
+                    <p class="font-bold text-indigo-800">Sección III. Tabla de Hallazgos y Recomendaciones</p>
+                    <p class="text-sm text-gray-700">Detalle de cada incumplimiento, citando el artículo exacto de la DCG, la evidencia y la recomendación correctiva.</p>
+                </div>
+                <div class="p-4 bg-indigo-50 rounded-lg shadow-inner">
+                    <p class="font-bold text-indigo-800">Sección IV. Conclusiones y Seguimiento</p>
+                    <p class="text-sm text-gray-700">Resumen de riesgos y plan de acción para subsanar las deficiencias detectadas.</p>
+                </div>
+            </div>
+
+            <h4 class="text-lg font-semibold text-gray-800 mt-6 mb-3">Criterios de Dictaminación (Lineamientos CNBV):</h4>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 pl-5">
+                <li>**Cumple Mayoritariamente:** Deficiencias menores o que no impactan significativamente los controles.</li>
+                <li>**Cumple Parcialmente:** Incumplimientos en controles críticos que requieren medidas inmediatas.</li>
+                <li>**No Cumple:** Fallas graves y generalizadas que exponen a la SOFIPO a alto riesgo.</li>
+            </ul>
+        </div>
+
+        <!-- Pestaña 4: Riesgos Emergentes -->
+        <div id="emergentes" class="tab-content hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">4. Riesgos Emergentes y Casos Prácticos</h2>
+            <p class="text-gray-600 mb-6">
+                El futuro de la auditoría se centra en la tecnología y los riesgos globales.
+            </p>
+
+            <div class="space-y-8">
+                <!-- Caso 1: Identificación Remota -->
+                <div class="bg-yellow-50 p-6 rounded-lg shadow-lg border-l-4 border-yellow-500">
+                    <h3 class="text-xl font-semibold text-yellow-800 mb-2">Caso Práctico: Desafíos de la Identificación No Presencial</h3>
+                    <p class="text-gray-700 mb-3">
+                        Una SOFIPO implementa un proceso de apertura de cuentas 100% digital. Durante la auditoría, usted descubre que el sistema de video-identificación no realiza la **"prueba de vida"** (liveness detection) de manera robusta y tampoco registra la **geolocalización** del dispositivo del cliente.
+                    </p>
+                    <p class="font-bold text-gray-800">Acción del Auditor:</p>
+                    <ul class="list-disc list-inside text-gray-700 pl-5">
+                        <li>**Hallazgo:** Incumplimiento grave en los procedimientos de Identificación y Conocimiento del Cliente (ICC) para canales no presenciales.</li>
+                        <li>**Recomendación:** Clasificar al 100% de los clientes aperturados por esa vía como **Alto Riesgo** hasta que se implemente la verificación de geolocalización y la biometría contra bases oficiales (INE, RENAPO).</li>
+                    </ul>
+                </div>
+
+                <!-- Caso 2: Estructuración de Operaciones -->
+                <div class="bg-red-50 p-6 rounded-lg shadow-lg border-l-4 border-red-500">
+                    <h3 class="text-xl font-semibold text-red-800 mb-2">Caso Práctico: Omisión de Reporte por Estructuración</h3>
+                    <p class="text-gray-700 mb-3">
+                        El umbral para Operaciones Relevantes es de \$7,500 USD (o su equivalente). El auditor detecta que un cliente realiza 10 depósitos en efectivo en días consecutivos por un monto de \$7,000 USD cada uno, sumando \$70,000 USD en total. El sistema de alertas no los agrupó.
+                    </p>
+                    <p class="font-bold text-gray-800">Acción del Auditor:</p>
+                    <ul class="list-disc list-inside text-gray-700 pl-5">
+                        <li>**Hallazgo:** Falla crítica en el sistema de alertas automatizado para detectar **estructuración de operaciones**.</li>
+                        <li>**Recomendación:** Ajustar la matriz de riesgo del sistema para identificar y agrupar transacciones inferiores al umbral realizadas por el mismo cliente en períodos cortos (p. ej., 30 días) para generar una alerta de Operación Inusual (OI).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pie de página -->
+        <footer class="mt-10 pt-6 border-t border-gray-200 text-center text-sm text-gray-500">
+            <p>Ebook desarrollado por María Isabel Violeta Vázquez Menchaca. Recursos basados en DCG (Compilado 2021) y Lineamientos de Auditoría CNBV.</p>
+            <p class="mt-2 text-indigo-600 font-medium">¡La Auditoría como Control Estratégico, no solo Cumplimiento!</p>
+        </footer>
+
+    </div>
+</body>
+</html>
